@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -2183,6 +2182,13 @@
             let completedGroupsCount = 0;
 
             groups.forEach((group, groupIndex) => {
+                // Sembunyikan tiga kelompok yang ditandai pada tampilan,
+                // tanpa menghapus data atau mengubah fungsi pengolahan link.
+                const hiddenGroupTitles = ['LINK 1', 'LINK 2', '-'];
+                if (hiddenGroupTitles.includes(String(group.title || '').trim().toUpperCase())) {
+                    return;
+                }
+
                 const totalLinks = group.links.length;
                 const validLinks = group.links.filter(l => l.isValid && !l.isDuplicate).length;
                 const openedLinks = group.links.filter(l => l.opened).length;
